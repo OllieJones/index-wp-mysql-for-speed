@@ -181,13 +181,13 @@ class ImfsQueries {
     }
     /* work out whether we have Antelope or Barracuda InnoDB format */
     /* mariadb 10.3 + */
-    if ( $isMaria && version_compare( $version_string, '10.3.0', 'ge' ) ) {
+    if ( $isMaria && version_compare( $version_string, '10.3.0', '>=' ) ) {
       $results->unconstrained = 1;
 
       return ImfsQueries::makeNumeric( $results );
     }
     /* mariadb 10.2 or before */
-    if ( $isMaria && version_compare( $version_string, '10.0.0', 'ge' ) ) {
+    if ( $isMaria && version_compare( $version_string, '10.0.0', '>=' ) ) {
 
       $results->unconstrained = ImfsQueries::hasLargePrefix();
 

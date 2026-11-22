@@ -10,7 +10,7 @@ class Imfs_AdminPageFramework_ClassTester {
         return $_oReflection->newInstanceArgs($aParameters);
     }
     static public function call($oClass, $sMethodName, $aParameters) {
-        if (version_compare(phpversion(), '<', '5.3.0')) {
+        if (version_compare(phpversion(), '5.3.0', '<' )) {
             trigger_error('Program Name' . ': ' . sprintf('The method cannot run with your PHP version: %1$s', phpversion()), E_USER_WARNING);
             return;
         }
