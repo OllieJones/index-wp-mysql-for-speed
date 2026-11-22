@@ -1,7 +1,7 @@
 <?php
 /** Plugin Name: Index WP MySQL For Speed Upgrade Filter for mu-plugins.
  *  Description: Prevents version upgrades from changing database table keys. Installed during activation, removed during deactivation.
- *  Version: 1.6.0
+ *  Version: 1.6.1
  *  License: GPL v2 or later
  */
 
@@ -9,7 +9,7 @@ namespace index_wp_mysql_for_speed;
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'index_wp_mysql_for_speed_MU_VERSION_NUM', '1.6.0' );
+define( 'index_wp_mysql_for_speed_MU_VERSION_NUM', '1.6.1' );
 
 if ( !  defined( 'INDEX_WP_MYSQL_FOR_SPEED_TEST' ) || defined('INDEX_WP_MYSQL_FOR_SPEED_TESTING')) {
 
@@ -98,11 +98,11 @@ if ( !  defined( 'INDEX_WP_MYSQL_FOR_SPEED_TEST' ) || defined('INDEX_WP_MYSQL_FO
         if ( array_key_exists( $table, $tablesToHandle ) ) {
           /* get the present table definition without backticks */
           $suppress    = $wpdb->suppress_errors( true );
-          $resultQuery = $wpdb->get_row( "SHOW CREATE TABLE $table;", ARRAY_N );
+          $existingTable = $wpdb->get_row( "SHOW CREATE TABLE `$table`;", ARRAY_N );
           $wpdb->suppress_errors( $suppress );
 
-          if ( is_array( $resultQuery ) && 2 === count( $resultQuery ) && is_string( $resultQuery[1] ) ) {
-            $resultQuery = $resultQuery[1];
+          if ( is_array( $existingTable ) && 2 === count( $existingTable ) && is_string( $existingTable[1] ) ) {
+            $resultQuery = $existingTable[1];
             $resultQuery = preg_replace( '/`([0-9a-zA-Z_]+)`/msS', '$1', $resultQuery );
             $resultQuery = preg_replace( '/[[:space:]]+AUTO_INCREMENT=\d+[[:space:]]+/msS', ' ', $resultQuery );
           }
