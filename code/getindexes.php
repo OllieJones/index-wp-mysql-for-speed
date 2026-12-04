@@ -47,7 +47,7 @@ class ImfsGetIndexes {
     /* these are WordPress's standard indexes for database version 55853 and before.
      * see the end of this file for their definitions */
 
-    if ( version_compare( $GLOBALS['wp_version'], '7.2', '>=' ) ) {
+    if ( version_compare( $GLOBALS['wp_version'], '999.9', '>=' ) ) {
       return array_merge_recursive( ImfsGetIndexes::$imfsStandardIndexes, ImfsGetIndexes::$imfsStandardIndexes_7_2 );
     }
     return ImfsGetIndexes::$imfsStandardIndexes;

@@ -2,7 +2,7 @@
 Contributors: OllieJones, rjasdfiii
 Tags: index, key, performance, mysql, wp-cli
 Requires at least: 4.2
-Tested up to: 7.1.4
+Tested up to: 7.2
 Requires PHP: 5.6
 Stable tag: 1.6.0
 Network: true
@@ -257,8 +257,9 @@ Please see more questions and answers [here](https://plumislandmedia.net/index-w
 
 = 1.6.1 =
 * Handle pre-existing key names requiring backticks.
-* Remove some obsolete php usages.
+* Remove some obsolete php usages for php8.5 and 8.6.
 * Fix mu-plugin problem while migrating WooCommerce to HPOS for the first time.
+* The new keys on the posts table were not actually released in WordPress 7.2. So add them as high-performance keys, but remove them when reverting.
 
 = 1.6.0 =
 * Support the new keys on the posts table defined in WordPress 7.2.
