@@ -53,7 +53,7 @@ class Imfs_AdminPageFramework_Zip {
         $sRootDirName = $sRootDirName ? rtrim($sRootDirName, '/') . '/' : '';
         foreach ($aSourceDirPaths as $_isIndexOrRelativeDirPath => $_sSourceDirPath) {
             $_sSourceDirPath = $this->_getSanitizedSourcePath($_sSourceDirPath);
-            $_sInsideDirPrefix = is_integer($_isIndexOrRelativeDirPath) ? '' : $_isIndexOrRelativeDirPath;
+            $_sInsideDirPrefix = is_int($_isIndexOrRelativeDirPath) ? '' : $_isIndexOrRelativeDirPath;
             if ($_sInsideDirPrefix) {
                 $this->_addRelativeDir($oZip, $_sInsideDirPrefix, $aCallbacks['directory_name']);
             }

@@ -34,7 +34,8 @@
     "composer/installers": "*",
     "ext-mbstring": "*",
     "ext-ctype": "*",
-    "ext-json": "*"
+    "ext-json": "*",
+    "ext-zip": "*"
   },
   "scripts": {
     "install-mu-module": [

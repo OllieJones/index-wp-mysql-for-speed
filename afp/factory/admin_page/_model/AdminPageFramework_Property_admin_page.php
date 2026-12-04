@@ -48,7 +48,7 @@ class Imfs_AdminPageFramework_Property_admin_page extends Imfs_AdminPageFramewor
     }
     private function _setOptionsProperties($aisOptionKey, $sClassName) {
         $_aArguments = is_array($aisOptionKey) ? $aisOptionKey : array();
-        $_aArguments = $_aArguments + array('type' => $this->_getOptionType($aisOptionKey), 'key' => $this->_getOptionKey($aisOptionKey, $sClassName), 'duration' => is_integer($aisOptionKey) ? $aisOptionKey : 0);
+        $_aArguments = $_aArguments + array('type' => $this->_getOptionType($aisOptionKey), 'key' => $this->_getOptionKey($aisOptionKey, $sClassName), 'duration' => is_int($aisOptionKey) ? $aisOptionKey : 0);
         $this->sOptionKey = $_aArguments['key'];
         $this->sOptionType = $_aArguments['type'];
         $this->iOptionTransientDuration = $_aArguments['duration'];
@@ -65,7 +65,7 @@ class Imfs_AdminPageFramework_Property_admin_page extends Imfs_AdminPageFramewor
         return $aisOptionKey;
     }
     private function _getOptionType($aisOptionKey) {
-        return is_integer($aisOptionKey) ? 'transient' : 'options_table';
+        return is_int($aisOptionKey) ? 'transient' : 'options_table';
     }
     protected function _isAdminPage() {
         if (!is_admin()) {
