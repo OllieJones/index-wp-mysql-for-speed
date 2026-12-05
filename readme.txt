@@ -260,7 +260,7 @@ Please see more questions and answers [here](https://plumislandmedia.net/index-w
 * Remove some obsolete php usages for php8.5 and 8.6.
 * Fix mu-plugin problem while migrating WooCommerce to HPOS for the first time.
 * The new keys on the posts table were not actually released in WordPress 7.2. So add them as high-performance keys, but remove them when reverting.
-* Handle multisite where the main site id is not 1. Props to https://github.com/todeveni .
+* Handle multisite where the main site id is not 1. Props to [Toni Viemerö](https://github.com/todeveni).
 
 = 1.6.0 =
 * Support the new keys on the posts table defined in WordPress 7.2.
